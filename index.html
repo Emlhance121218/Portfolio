@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emil Hance M Pahilangco | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="who">
+      <div class="avatar">EP</div>
+      <h1>Emil Hance M Pahilangco</h1>
+      <p>BSIS Student</p>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#certifications">Certifications</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="about">
+      <h2>Welcome to my portfolio.</h2>
+      <p>Hi my name is Emil Hance Pahilangco im a Bachelor of Science In Information System at Mapua Malayan Colleges Mindanao and the main reason why i choose this course is that i want to learn how to program and it works and a mix of business courses. My Main Goal is to improve my skills in coding have the necessary knowledge to in business environment.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <img src="images/findmybus-logo.png" alt="FindMyBus logo">
+        <div>
+          <h3>FindMyBus</h3>
+          <p>It is an Android app that lets mobile users track buses live on a map, with a desktop version for admin access.</p>
+          <p class="tags">Python, Django</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="images/nova-trine-logo.png" alt="Nova Trine logo">
+        <div>
+          <h3>TaskSpark</h3>
+          <p>TaskSpark is built as a minimalist, effortless routine management app designed to bridge the gap between perfect planning and execution. It removes hurdles such as onboarding friction by offering a workspace free of disturbances like clutter, where features like home screen widgets and built-in analytics work for you to manage your time and save you from errors.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="hobbies">
+      <h2>Hobbies</h2>
+
+      <article class="project">
+        <img src="images/basketball.png" alt="A player going up for a layup during a night basketball game">
+        <div>
+          <h3>Basketball</h3>
+          <p>I enjoy basketball for its speed and teamwork. Every game rewards quick decisions, good passing, and trusting the people around you.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="images/american-football.png" alt="American football teams lined up before a play">
+        <div>
+          <h3>American Football</h3>
+          <p>I like watching American football because every play is planned. Seeing how a team sets up, reads the defense, and adjusts is like watching a strategy game.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <p>Select a certificate to view it larger.</p>
+      <div class="certs">
+        <button class="cert" data-src="images/input-and-interaction.png" data-title="Input and Interaction">
+          <img src="images/input-and-interaction.png" alt="Input and Interaction certificate">
+          <span>Input and Interaction</span>
+        </button>
+        <button class="cert" data-src="images/intro-to-ux-design.png" data-title="Introduction to User Experience Design">
+          <img src="images/intro-to-ux-design.png" alt="Introduction to User Experience Design certificate">
+          <span>Introduction to User Experience Design</span>
+        </button>
+        <button class="cert" data-src="images/foundations-information-systems.png" data-title="Foundations of Information Systems for Business">
+          <img src="images/foundations-information-systems.png" alt="Foundations of Information Systems for Business certificate">
+          <span>Foundations of Information Systems for Business</span>
+        </button>
+        <button class="cert" data-src="images/prompt-engineering-genai.png" data-title="Prompt Engineering for Generative AI: Build Better AI Prompts">
+          <img src="images/prompt-engineering-genai.png" alt="Prompt Engineering for Generative AI: Build Better AI Prompts certificate">
+          <span>Prompt Engineering for Generative AI: Build Better AI Prompts</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="viewer">
+    <img id="viewer-img" alt="">
+    <button id="viewer-close">Close</button>
+  </dialog>
+
+  <script>
+    const viewer = document.getElementById("viewer");
+    const viewerImg = document.getElementById("viewer-img");
+    document.querySelectorAll(".cert").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        viewerImg.src = btn.dataset.src;
+        viewerImg.alt = btn.dataset.title;
+        viewer.showModal();
+      });
+    });
+    document.getElementById("viewer-close").addEventListener("click", function () { viewer.close(); });
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>
